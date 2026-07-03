@@ -1,0 +1,108 @@
+/* ============================================ */
+/* EucaSmart Queue — Nursery Module Styles      */
+/* ============================================ */
+
+/* Queue List */
+.queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+/* Queue Card */
+.queue-card {
+    transition: all var(--transition-normal);
+}
+
+.queue-card-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.queue-position {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-english);
+    font-size: var(--text-xl);
+    font-weight: var(--fw-extrabold);
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-lg);
+}
+
+.card-booking .queue-position {
+    background: var(--color-primary-bg);
+    color: var(--color-primary-light);
+}
+
+.card-cash .queue-position {
+    background: var(--color-secondary-bg);
+    color: var(--color-secondary-light);
+}
+
+.queue-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.queue-customer {
+    font-size: var(--text-base);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.queue-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.queue-action {
+    flex-shrink: 0;
+}
+
+/* Queue card completing animation */
+.queue-card.completing {
+    animation: slideOutRight 0.4s ease forwards;
+}
+
+/* Queue stats mobile */
+@media (max-width: 640px) {
+    .queue-card-content {
+        flex-wrap: wrap;
+    }
+    
+    .queue-action {
+        width: 100%;
+        margin-top: var(--space-2);
+    }
+    
+    .queue-action .btn {
+        width: 100%;
+    }
+
+    .queue-position {
+        width: 40px; height: 40px;
+        font-size: var(--text-lg);
+    }
+}
+
+/* Stock In Form */
+.stock-summary-card {
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-3);
+}

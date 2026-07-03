@@ -1,0 +1,11 @@
+# Internal handoff document (do not publish to public repo)
+*.docx
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node (in case MIS adds a build step later)
+node_modules/

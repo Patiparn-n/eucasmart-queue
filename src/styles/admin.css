@@ -1,0 +1,264 @@
+/* ============================================ */
+/* EucaSmart Queue — Admin Module Styles        */
+/* ============================================ */
+
+/* ---------- Admin Dashboard ----------- */
+.admin-dashboard {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
+.admin-live-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--color-success);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 6px var(--color-success);
+}
+
+.section-title {
+    font-size: var(--text-lg);
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+}
+
+/* Site Cards Grid — 3 columns on desktop */
+.admin-site-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.admin-site-card {
+    padding: var(--space-5);
+    transition: all var(--transition-fast);
+}
+.admin-site-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.admin-site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-site-name {
+    font-size: var(--text-md);
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+}
+
+.admin-site-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+.admin-site-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+}
+
+.admin-site-stat .text-muted {
+    font-size: var(--text-xs);
+}
+
+/* Stock Progress Bar */
+.admin-stock-bar {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+}
+
+.stock-bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.stock-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+}
+
+.stock-bar-success { background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light)); }
+.stock-bar-warning { background: linear-gradient(90deg, var(--color-secondary), var(--color-secondary-light)); }
+.stock-bar-danger  { background: linear-gradient(90deg, var(--color-danger), #F87171); }
+
+/* ---------- Admin Settings ----------- */
+.admin-settings {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.settings-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.settings-card {
+    padding: var(--space-6);
+}
+
+.settings-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.settings-toggle-label {
+    font-size: var(--text-base);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-dim);
+    transition: color var(--transition-fast);
+}
+.settings-toggle-label.active {
+    color: var(--color-primary);
+}
+
+/* CSS-Only Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--color-surface-alt);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-normal);
+}
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 2.5px;
+    background: var(--color-text-secondary);
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+}
+.toggle-switch input:checked + .toggle-slider {
+    background: var(--color-primary-bg);
+    border-color: var(--color-primary);
+}
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(24px);
+    background: var(--color-primary);
+}
+.toggle-switch input:focus + .toggle-slider {
+    box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+/* Ratio & Price Rows */
+.settings-ratio-row,
+.settings-price-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.settings-ratio-divider {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    font-size: var(--text-xl);
+    color: var(--color-text-dim);
+    font-weight: var(--fw-bold);
+    padding-top: var(--space-6);
+}
+
+.settings-ratio-total {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    font-size: var(--text-lg);
+    padding-top: var(--space-6);
+}
+
+.settings-price-preview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-lg);
+}
+
+/* ---------- Admin User Management ----------- */
+.admin-users {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+}
+
+.user-filter-bar {
+    padding: var(--space-4);
+}
+
+.filter-row {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+/* ---------- Responsive ----------- */
+@media (max-width: 640px) {
+    .admin-site-grid {
+        grid-template-columns: 1fr;
+    }
+    .settings-ratio-row,
+    .settings-price-row {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+    .settings-ratio-divider,
+    .settings-ratio-total {
+        height: auto;
+        padding-top: 0;
+    }
+    .filter-row {
+        flex-direction: column;
+    }
+    .filter-row .form-group {
+        width: 100% !important;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+    .admin-site-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
